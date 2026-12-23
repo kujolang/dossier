@@ -1,6 +1,6 @@
 # Dossier
 
-[![Version](https://img.shields.io/badge/version-0.2.0-black)](VERSION)
+[![Version](https://img.shields.io/badge/version-0.3.0-black)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 [![CI](https://github.com/kujolang/dossier/actions/workflows/validate.yml/badge.svg)](https://github.com/kujolang/dossier/actions/workflows/validate.yml)
@@ -34,10 +34,7 @@ dossier --version --json
 dossier doctor --json
 ```
 
-Dossier requires the Kujo 1.4.0 runtime revision pinned in
-[CI](.github/workflows/validate.yml), including `list_dir_page` and exclusive
-streaming-crypto publication. Earlier 1.4.0 builds may lack these fixes; a version
-string alone is insufficient. There is no database, provider, model, or runtime
+Dossier uses [Kujo 1.11.0](https://github.com/kujolang/kujo/releases/tag/v1.11.0) for bounded directory paging and exclusive streaming-crypto publication. There is no database, provider, model, or runtime
 network dependency.
 
 ## Quick start
@@ -95,7 +92,7 @@ purpose. Run the complete gate with:
 bash scripts/validate.sh
 ```
 
-CI builds the pinned Kujo runtime and runs the same gate. Hosted providers are
+CI installs the pinned Kujo runtime and runs the same gate. Hosted providers are
 optional and are not required for core operation.
 
 Read the [completion report](docs/audits/remaining-items-2026-09-22.md) for

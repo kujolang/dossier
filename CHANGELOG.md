@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 - 2026-12-23
 
-- Require the pinned Kujo 1.4.0 source revision with bounded `list_dir_page`
+- Verify compatibility with Kujo 1.11.0 and run CI against the checksum-verified release.
+- Use bounded `list_dir_page`
   and exclusive streaming-AES publication; existing record formats are unchanged.
 - Retain at most 1,001 directory names per page and fix prefix-related record
   cursors so pagination neither skips nor repeats records.
