@@ -1,0 +1,325 @@
+{
+  "csv": "build,seconds\nbaseline,50\nrevision,30\n",
+  "reduction": 40,
+  "calls": [
+    {
+      "args": [
+        "init",
+        "--state",
+        "ledger",
+        "--json"
+      ],
+      "status": 0,
+      "result": {
+        "contract_version": "1.0.0",
+        "data": {
+          "initialized": true,
+          "state": "ledger"
+        },
+        "error": null,
+        "error_code": null,
+        "ok": true,
+        "tool_version": "0.3.0"
+      }
+    },
+    {
+      "args": [
+        "claim",
+        "add",
+        "--state",
+        "ledger",
+        "--json",
+        "--input",
+        "claim-build.json",
+        "--id",
+        "claim-build",
+        "--actor",
+        "demo-agent",
+        "--timestamp",
+        "2026-10-01T10:30:00Z"
+      ],
+      "status": 0,
+      "result": {
+        "contract_version": "1.0.0",
+        "data": {
+          "record": {
+            "actor": "demo-agent",
+            "command": "claim add",
+            "contract_version": "1.0.0",
+            "created_at": "2026-10-01T10:30:00Z",
+            "id": "claim-build",
+            "payload": {
+              "claim_kind": "observation",
+              "claim_text": "Build time fell by 40%.",
+              "material": true,
+              "provenance": [
+                {
+                  "kind": "fixture",
+                  "source": "benchmark.csv"
+                }
+              ],
+              "schema_version": "1.0.0"
+            },
+            "provenance": [
+              {
+                "kind": "fixture",
+                "source": "benchmark.csv"
+              }
+            ],
+            "record_type": "claim",
+            "schema_version": "1.0.0",
+            "tool_version": "0.3.0"
+          },
+          "storage": {
+            "checksum": "a2a37478eda071ba9704c66b116e6326012c3279d806bba8389b601b6bb33f70",
+            "path": "ledger/records/claim-build.json"
+          }
+        },
+        "error": null,
+        "error_code": null,
+        "ok": true,
+        "tool_version": "0.3.0"
+      }
+    },
+    {
+      "args": [
+        "source",
+        "add",
+        "--state",
+        "ledger",
+        "--json",
+        "--input",
+        "source-times.json",
+        "--id",
+        "source-times",
+        "--actor",
+        "demo-agent",
+        "--timestamp",
+        "2026-10-01T10:30:00Z"
+      ],
+      "status": 0,
+      "result": {
+        "contract_version": "1.0.0",
+        "data": {
+          "record": {
+            "actor": "demo-agent",
+            "command": "source add",
+            "contract_version": "1.0.0",
+            "created_at": "2026-10-01T10:30:00Z",
+            "id": "source-times",
+            "payload": {
+              "locator": "benchmark.csv",
+              "retrieved_at": "2026-10-01T10:30:00Z",
+              "schema_version": "1.0.0",
+              "source_type": "file"
+            },
+            "provenance": [],
+            "record_type": "source",
+            "schema_version": "1.0.0",
+            "tool_version": "0.3.0"
+          },
+          "storage": {
+            "checksum": "8703253a79edef0a4c4aab0030517ff7ca762d56426c811cd8e814b7995e2e36",
+            "path": "ledger/records/source-times.json"
+          }
+        },
+        "error": null,
+        "error_code": null,
+        "ok": true,
+        "tool_version": "0.3.0"
+      }
+    },
+    {
+      "args": [
+        "evidence",
+        "attach",
+        "--state",
+        "ledger",
+        "--json",
+        "--input",
+        "evidence-build.json",
+        "--id",
+        "evidence-build",
+        "--actor",
+        "demo-agent",
+        "--timestamp",
+        "2026-10-01T10:30:00Z"
+      ],
+      "status": 1,
+      "result": {
+        "contract_version": "1.0.0",
+        "data": null,
+        "error": "missing required field: reviewed_by",
+        "error_code": "domain_validation",
+        "ok": false,
+        "tool_version": "0.3.0"
+      }
+    },
+    {
+      "args": [
+        "evidence",
+        "attach",
+        "--state",
+        "ledger",
+        "--json",
+        "--input",
+        "evidence-build.json",
+        "--id",
+        "evidence-build",
+        "--actor",
+        "demo-agent",
+        "--timestamp",
+        "2026-10-01T10:30:00Z"
+      ],
+      "status": 0,
+      "result": {
+        "contract_version": "1.0.0",
+        "data": {
+          "record": {
+            "actor": "demo-agent",
+            "command": "evidence attach",
+            "contract_version": "1.0.0",
+            "created_at": "2026-10-01T10:30:00Z",
+            "id": "evidence-build",
+            "payload": {
+              "captured_support": "baseline,50\nrevision,30",
+              "checksum": "4ac4d7ae07aed7f6aef6e7bfaaf66e17444a9c21d3dfafd1832222c4f536daa4",
+              "claim_id": "claim-build",
+              "classification": "verified",
+              "retrieved_at": "2026-10-01T10:30:00Z",
+              "reviewed_by": "demo-editor",
+              "schema_version": "1.0.0",
+              "source_id": "source-times",
+              "source_location": "benchmark.csv:2-3"
+            },
+            "provenance": [],
+            "record_type": "evidence",
+            "schema_version": "1.0.0",
+            "tool_version": "0.3.0"
+          },
+          "storage": {
+            "checksum": "402013368dc0ce361cea2b0f122952253d9130838e4b988c077d076013c24886",
+            "path": "ledger/records/evidence-build.json"
+          }
+        },
+        "error": null,
+        "error_code": null,
+        "ok": true,
+        "tool_version": "0.3.0"
+      }
+    },
+    {
+      "args": [
+        "validate",
+        "--state",
+        "ledger",
+        "--json"
+      ],
+      "status": 0,
+      "result": {
+        "contract_version": "1.0.0",
+        "data": {
+          "checked": 3,
+          "invalid": [],
+          "storage_warnings": [],
+          "truncated": false,
+          "valid": true
+        },
+        "error": null,
+        "error_code": null,
+        "ok": true,
+        "tool_version": "0.3.0"
+      }
+    },
+    {
+      "args": [
+        "report",
+        "--state",
+        "ledger",
+        "--json"
+      ],
+      "status": 0,
+      "result": {
+        "contract_version": "1.0.0",
+        "data": {
+          "next_after": "source-times",
+          "records": [
+            {
+              "actor": "demo-agent",
+              "command": "claim add",
+              "contract_version": "1.0.0",
+              "created_at": "2026-10-01T10:30:00Z",
+              "id": "claim-build",
+              "payload": {
+                "claim_kind": "observation",
+                "claim_text": "Build time fell by 40%.",
+                "material": true,
+                "provenance": [
+                  {
+                    "kind": "fixture",
+                    "source": "benchmark.csv"
+                  }
+                ],
+                "schema_version": "1.0.0"
+              },
+              "provenance": [
+                {
+                  "kind": "fixture",
+                  "source": "benchmark.csv"
+                }
+              ],
+              "record_type": "claim",
+              "schema_version": "1.0.0",
+              "tool_version": "0.3.0"
+            },
+            {
+              "actor": "demo-agent",
+              "command": "evidence attach",
+              "contract_version": "1.0.0",
+              "created_at": "2026-10-01T10:30:00Z",
+              "id": "evidence-build",
+              "payload": {
+                "captured_support": "baseline,50\nrevision,30",
+                "checksum": "4ac4d7ae07aed7f6aef6e7bfaaf66e17444a9c21d3dfafd1832222c4f536daa4",
+                "claim_id": "claim-build",
+                "classification": "verified",
+                "retrieved_at": "2026-10-01T10:30:00Z",
+                "reviewed_by": "demo-editor",
+                "schema_version": "1.0.0",
+                "source_id": "source-times",
+                "source_location": "benchmark.csv:2-3"
+              },
+              "provenance": [],
+              "record_type": "evidence",
+              "schema_version": "1.0.0",
+              "tool_version": "0.3.0"
+            },
+            {
+              "actor": "demo-agent",
+              "command": "source add",
+              "contract_version": "1.0.0",
+              "created_at": "2026-10-01T10:30:00Z",
+              "id": "source-times",
+              "payload": {
+                "locator": "benchmark.csv",
+                "retrieved_at": "2026-10-01T10:30:00Z",
+                "schema_version": "1.0.0",
+                "source_type": "file"
+              },
+              "provenance": [],
+              "record_type": "source",
+              "schema_version": "1.0.0",
+              "tool_version": "0.3.0"
+            }
+          ],
+          "truncated": false,
+          "warnings": []
+        },
+        "error": null,
+        "error_code": null,
+        "ok": true,
+        "tool_version": "0.3.0"
+      }
+    }
+  ]
+}
