@@ -1,0 +1,74 @@
+/// Perforated paper feed with four timed punches.
+namespace bloodshot.eval
+
+priv const BG: ui.Color = ui.Color.srgb(255u8, 255u8, 255u8, 1.0)
+priv const PAPER: ui.Color = ui.Color.srgb(0u8, 0u8, 0u8, 1.0)
+priv const INK: ui.Color = ui.Color.srgb(0u8, 0u8, 0u8, 1.0)
+priv const GRAPHITE: ui.Color = ui.Color.srgb(78u8, 78u8, 78u8, 1.0)
+priv const DIM: ui.Color = ui.Color.srgb(236u8, 236u8, 236u8, 1.0)
+
+priv fn panel(mut v: ui.View<bloodshot.PreviewMsg>, key: str, x: f32, y: f32, w: f32, h: f32, ink: ui.Color) {
+    let _ = bloodshot.draw_panel_spec(mut v, key, ui.Rect.new(x, y, w, h), bloodshot.PanelSpec { fill: ink })
+}
+
+@derive(Copy)
+pub struct Index { pub left: f32 }
+
+impl bloodshot.Painter for Index {
+    fn draw(r: Index, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+        let t = sample.t_ns
+        let root = v.style(ui.Style { bg: .Some(BG) })
+        v.stack("root", ui.Box { style: root, w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut v =>
+            panel(mut v,"back",0.0,0.0,960.0,540.0,INK)
+            let feed = bloodshot.ramp(t,bloodshot.ms(0),bloodshot.ms(850))
+            let p0 = bloodshot.ramp(t,bloodshot.ms(420),bloodshot.ms(160))
+            let p1 = bloodshot.ramp(t,bloodshot.ms(1750),bloodshot.ms(160))
+            let p2 = bloodshot.ramp(t,bloodshot.ms(3330),bloodshot.ms(160))
+            let p3 = bloodshot.ramp(t,bloodshot.ms(5200),bloodshot.ms(160))
+            let shift = (1.0-feed)*418.0
+            panel(mut v,"paper",95.0,28.0,770.0,482.0,BG)
+            for j in 0..24 {
+                let y = 31.0+j.to_f32()*20.0
+                panel(mut v,"l$j",105.0,y,10.0,11.0,INK)
+                panel(mut v,"r$j",845.0,y,10.0,11.0,INK)
+            }
+            for i in 0..4 {
+                let y = 130.0+70.0*i.to_f32()
+                let p = if i == 0 { p0 } else if i == 1 { p1 } else if i == 2 { p2 } else { p3 }
+                panel(mut v,"rule$i",143.0,y-12.0,674.0,2.0,INK)
+                panel(mut v,"outline$i",153.0,y,42.0,42.0,INK)
+                panel(mut v,"cut$i",156.0,y+3.0,36.0,36.0,BG)
+                panel(mut v,"punch$i",174.0-17.0*p,y+21.0-17.0*p,1.0+33.0*p,1.0+33.0*p,INK)
+                panel(mut v,"bar$i",r.left+104.0,y,1.0+223.0*p,42.0,INK)
+            }
+            panel(mut v,"foot",143.0,402.0,674.0,3.0,INK)
+            panel(mut v,"roller",90.0,510.0-shift,780.0,shift+2.0,INK)
+        }
+    }
+}
+priv fn index_scene() -> bloodshot.Scene<Index> needs { std.sys.Fs, bloodshot.TextHost } fails { bloodshot.Error } {
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Punch")
+    let end = bloodshot.ms(8750)
+    seq.seek(end)
+    let track = audio.sfx.Track.new(end, 48000u32)
+    track.add_harmonic_tick(0.5, 480.0, -0.3, -16.0)
+    track.add_harmonic_tick(1.83, 480.0, -0.1, -16.0)
+    track.add_harmonic_tick(3.41, 480.0, 0.1, -16.0)
+    track.add_harmonic_tick(5.28, 155.0, 0.3, -13.0)
+    let path = "target/eval.wav"
+    bloodshot.write_wav_i16(path, track.master_clean(-21.5, -2.5))?
+    bloodshot.Scene<Index> {
+        title: "Eval", duration_ns: end, tl: seq.compile_timeline()?
+        spec: bloodshot.CanvasSpec { fps: bloodshot.Fps(24u32), ..bloodshot.CanvasSpec.hd1080p60() }
+        rig: Index { left: 480.0 }
+        audio: [bloodshot.AudioClip.single(path)]
+    }
+}
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        try { bloodshot.run_cli(index_scene()?) } catch {
+            e => { std.sys.Stdio.eprintln(e.detail); 1u8 }
+        }
+    }
+}

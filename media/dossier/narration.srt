@@ -1,0 +1,57 @@
+1
+00:00:00,080 --> 00:00:03,980
+Make your agent show where
+the numbers came from.
+
+2
+00:00:04,080 --> 00:00:07,980
+Take this sample claim.
+Build time fell forty percent.
+
+3
+00:00:08,080 --> 00:00:11,980
+Fifty seconds down to thirty.
+The math checks out.
+
+4
+00:00:12,080 --> 00:00:15,980
+In Dossier, your agent
+records the claim and source.
+
+5
+00:00:16,080 --> 00:00:19,980
+It attaches the exact
+rows and a file checksum.
+
+6
+00:00:20,080 --> 00:00:23,980
+But who reviewed it?
+That field is missing.
+
+7
+00:00:24,080 --> 00:00:27,980
+Dossier rejects the entry.
+Your agent can see why.
+
+8
+00:00:28,080 --> 00:00:31,980
+After review, the agent
+records the editor’s name.
+
+9
+00:00:32,080 --> 00:00:35,980
+Now the evidence links
+back to both records.
+
+10
+00:00:36,080 --> 00:00:39,980
+Run validation. All three records pass.
+
+11
+00:00:40,080 --> 00:00:44,980
+That checks the records.
+You still judge the claim.
+
+12
+00:00:45,080 --> 00:00:47,980
+Dossier. Built with Kujo.

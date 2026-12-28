@@ -1,0 +1,23 @@
+Make your agent show where the numbers came from.
+
+Take this sample claim. Build time fell forty percent.
+
+Fifty seconds down to thirty. The math checks out.
+
+In Dossier, your agent records the claim and source.
+
+It attaches the exact rows and a file checksum.
+
+But who reviewed it? That field is missing.
+
+Dossier rejects the entry. Your agent can see why.
+
+After review, the agent records the editor’s name.
+
+Now the evidence links back to both records.
+
+Run validation. All three records pass.
+
+That checks the records. You still judge the claim.
+
+Dossier. Built with Kujo.

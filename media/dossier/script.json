@@ -1,0 +1,73 @@
+{
+  "model_id": "eleven_v4",
+  "voice_id": "eXpIbVcVbLo8ZJQDlDnl",
+  "settings": {
+    "stability": 0.5
+  },
+  "bed_db": 0,
+  "duck_db": 7,
+  "attack_ms": 180,
+  "release_ms": 350,
+  "cues": [
+    {
+      "start": 0.08,
+      "end": 3.98,
+      "text": "Make your agent show where the numbers came from."
+    },
+    {
+      "start": 4.08,
+      "end": 7.98,
+      "text": "Take this sample claim. Build time fell forty percent."
+    },
+    {
+      "start": 8.08,
+      "end": 11.98,
+      "text": "Fifty seconds down to thirty. The math checks out."
+    },
+    {
+      "start": 12.08,
+      "end": 15.98,
+      "text": "In Dossier, your agent records the claim and source."
+    },
+    {
+      "start": 16.08,
+      "end": 19.98,
+      "text": "It attaches the exact rows and a file checksum."
+    },
+    {
+      "start": 20.08,
+      "end": 23.98,
+      "text": "But who reviewed it? That field is missing."
+    },
+    {
+      "start": 24.08,
+      "end": 27.98,
+      "text": "Dossier rejects the entry. Your agent can see why."
+    },
+    {
+      "start": 28.08,
+      "end": 31.98,
+      "text": "After review, the agent records the editor’s name."
+    },
+    {
+      "start": 32.08,
+      "end": 35.98,
+      "text": "Now the evidence links back to both records."
+    },
+    {
+      "start": 36.08,
+      "end": 39.98,
+      "text": "Run validation. All three records pass."
+    },
+    {
+      "start": 40.08,
+      "end": 44.98,
+      "text": "That checks the records. You still judge the claim."
+    },
+    {
+      "start": 45.08,
+      "end": 47.98,
+      "text": "Dossier. Built with Kujo."
+    }
+  ]
+}
